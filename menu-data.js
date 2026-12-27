@@ -1,5 +1,5 @@
 /**
- * MATLEEK OFFICIAL MENU DATA (15 categories, 98 items, VAT-inclusive SAR)
+ * MATLEEK OFFICIAL MENU DATA (15 categories, 107 items, VAT-inclusive SAR)
  * Synced with Matleek menu & owner curation
  * Calories (87/98 items) sourced from Matleek listing on HungerStation
  */
@@ -333,6 +333,25 @@ window.MATLEEK_MENU = [
         "price": 29,
         "image": "https://d3ectyws4rj41r.cloudfront.net/prod_matleekrestaurant/235/WhatsApp-Image-2026-10-06-at-10.43.54-PM.jpg",
         "calories": 275
+      },
+      {
+        "id": "bake-hamis-oven",
+        "name": "حميس متليك بالفرن",
+        "price": 39,
+        "image": "https://d3ectyws4rj41r.cloudfront.net/prod_matleekrestaurant/236/WhatsApp-Image-2026-10-22-at-1.20.50-AM-(1).jpg"
+      },
+      {
+        "id": "bake-tajine-kofta-tahina",
+        "name": "طاجن كفته بالطحينية",
+        "price": 39,
+        "image": "https://d3ectyws4rj41r.cloudfront.net/prod_matleekrestaurant/129/2c7e98df-5842-4254-9fb1-208fc9eadbe6.jpg",
+        "calories": 651
+      },
+      {
+        "id": "bake-tajine-kofta-tomato",
+        "name": "طاجن كفته بالطماطم",
+        "price": 39,
+        "image": "https://d3ectyws4rj41r.cloudfront.net/prod_matleekrestaurant/194/9c30f5a1-1b34-4e3d-bbdd-8ad842fd41a2.jpg"
       }
     ]
   },
@@ -406,6 +425,27 @@ window.MATLEEK_MENU = [
         "note": "الطبق الرئيسي الأبرز — لحم موزة طري يُقدّم مع الأرز العربي",
         "image": "https://d3ectyws4rj41r.cloudfront.net/prod_matleekrestaurant/156/d170c581-541f-499a-8c8e-fb0f897cc8b1.jpg",
         "calories": 860
+      },
+      {
+        "id": "main-dawud-pasha",
+        "name": "داوود باشا",
+        "price": 49,
+        "image": "https://d3ectyws4rj41r.cloudfront.net/prod_matleekrestaurant/240/dish2_square.jpg",
+        "calories": 620
+      },
+      {
+        "id": "main-maqluba-chicken",
+        "name": "مقلوبة دجاج متليك",
+        "price": 43,
+        "image": "https://d3ectyws4rj41r.cloudfront.net/prod_matleekrestaurant/241/dish1_square.jpg",
+        "calories": 580
+      },
+      {
+        "id": "main-maqluba-meat",
+        "name": "مقلوبة لحم متليك",
+        "price": 59,
+        "image": "https://d3ectyws4rj41r.cloudfront.net/prod_matleekrestaurant/242/dish1_lamb_shank_square.jpg",
+        "calories": 620
       }
     ]
   },
@@ -535,6 +575,14 @@ window.MATLEEK_MENU = [
         "calories": 598
       },
       {
+        "id": "grill-fukhara-chicken",
+        "name": "فخارة دجاج",
+        "price": 45,
+        "subgroup": "أطباق المشاوي الفردية",
+        "image": "https://d3ectyws4rj41r.cloudfront.net/prod_matleekrestaurant/126/10711144-9d09-4e12-84d0-d6cfe51a5e69.jpg",
+        "calories": 926
+      },
+      {
         "id": "kilo-chicken-kebab",
         "name": "كيلو كباب دجاج",
         "price": 130,
@@ -617,6 +665,20 @@ window.MATLEEK_MENU = [
         "name": "كنافة بالقشطة",
         "price": 28,
         "image": "https://d3ectyws4rj41r.cloudfront.net/prod_matleekrestaurant/233/WhatsApp-Image-2026-10-06-at-10.46.26-PM-(1).jpg"
+      },
+      {
+        "id": "dessert-kunafa-cheese",
+        "name": "كنافة جبن",
+        "price": 28,
+        "image": "https://d3ectyws4rj41r.cloudfront.net/prod_matleekrestaurant/237/WhatsApp-Image-2026-10-06-at-10.46.26-PM.jpg",
+        "calories": 440
+      },
+      {
+        "id": "dessert-kunafa-othmanlia",
+        "name": "كنافة عثمانلية بالقشطة",
+        "price": 29,
+        "image": "https://d3ectyws4rj41r.cloudfront.net/prod_matleekrestaurant/246/kunafa_square.jpg",
+        "calories": 510
       }
     ]
   },
