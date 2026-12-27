@@ -132,8 +132,15 @@ button:focus-visible {
   gap: 10px;
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .header-back-btn,
-.theme-toggle-btn {
+.theme-toggle-btn,
+.lang-toggle-btn {
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -154,9 +161,15 @@ button:focus-visible {
 }
 
 .header-back-btn:hover,
-.theme-toggle-btn:hover {
+.theme-toggle-btn:hover,
+.lang-toggle-btn:hover {
   border-color: var(--gold-border);
   background-color: var(--surface-hover);
+}
+
+[dir="ltr"] .header-back-arrow {
+  display: inline-block;
+  transform: scaleX(-1);
 }
 
 .theme-icon {

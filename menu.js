@@ -15,6 +15,9 @@
   const themeIconEl = document.getElementById("theme-icon");
   const themeLabelEl = document.getElementById("theme-label");
   const metaThemeColor = document.getElementById("meta-theme-color");
+  const langToggleBtn = document.getElementById("lang-toggle-btn");
+  const langLabelEl = document.getElementById("lang-label");
+  const LANG_STORAGE_KEY = "matleek_menu_lang";
 
   const allCatsBtn = document.getElementById("all-cats-btn");
   const catsDialog = document.getElementById("cats-dialog");
@@ -48,6 +51,7 @@
   let activeCategoryId = "";
   let currentFilter = "all";
   let currentQuery = "";
+  let currentLang = document.documentElement.lang === "en" ? "en" : "ar";
   let activeModalCategory = null;
   let activeModalIdx = 0;
   let scrollSpyLockedUntil = 0;
@@ -56,12 +60,21 @@
     typeof window.matchMedia === "function" &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  const isEn = () => currentLang === "en";
+  const tCatTitle = (cat) => (isEn() && cat?.titleEn ? cat.titleEn : cat?.title || "");
+  const tCatSub = (cat) => (isEn() && cat?.subtitleEn ? cat.subtitleEn : cat?.subtitle || "");
+  const tItemName = (item) => (isEn() && item?.nameEn ? item.nameEn : item?.name || "");
+  const tItemNote = (item) => (isEn() && item?.noteEn ? item.noteEn : item?.note || "");
+  const tSubgroup = (item) => (isEn() && item?.subgroupEn ? item.subgroupEn : item?.subgroup || "");
+  const formatPrice = (price) => (isEn() ? `${price} SAR` : `${price} ر.س`);
+
   const formatCalories = (cal) => {
     if (cal === undefined || cal === null || cal === "") return "";
-    return `${cal} سعرة`;
+    return isEn() ? `${cal} kcal` : `${cal} سعرة`;
   };
 
   const formatItemCount = (count) => {
+    if (isEn()) return `${count} ${count === 1 ? "item" : "items"}`;
     if (count === 2) return "صنفان";
     if (count >= 3 && count <= 10) return `${count} أصناف`;
     if (count >= 11 && count <= 99) return `${count} صنفاً`;
@@ -77,12 +90,22 @@
     }
     if (themeToggleBtn) {
       themeToggleBtn.setAttribute("aria-pressed", resolved === "dark" ? "true" : "false");
+      themeToggleBtn.setAttribute(
+        "aria-label",
+        isEn() ? "Toggle light and dark theme" : "تبديل المظهر بين النهاري والليلي"
+      );
     }
     if (themeIconEl) {
       themeIconEl.textContent = resolved === "dark" ? "☀" : "☾";
     }
     if (themeLabelEl) {
-      themeLabelEl.textContent = resolved === "dark" ? "النهاري" : "الليلي";
+      themeLabelEl.textContent = isEn()
+        ? resolved === "dark"
+          ? "Light"
+          : "Dark"
+        : resolved === "dark"
+          ? "النهاري"
+          : "الليلي";
     }
     if (persist) {
       try {
@@ -105,15 +128,36 @@
     });
   }
 
+  const updateOpenStatusText = () => {
+    try {
+      const nowRiyadh = new Date(
+        new Date().toLocaleString("en-US", { timeZone: "Asia/Riyadh" })
+      );
+      const hour = nowRiyadh.getHours();
+      const isOpen = hour >= 12 || hour < 2;
+      const statusText = document.getElementById("open-status-text");
+      const dot = document.querySelector(".status-dot");
+      if (statusText) {
+        if (isEn()) {
+          statusText.textContent = isOpen
+            ? "Open now • Until 2:00 AM"
+            : "Daily 12:00 PM – 2:00 AM";
+        } else {
+          statusText.textContent = isOpen
+            ? "مفتوح الآن • حتى 2:00 فجراً"
+            : "يومياً 12:00 ظهراً – 2:00 فجراً";
+        }
+      }
+      if (dot) dot.style.backgroundColor = isOpen ? "#3a9668" : "#d7b46a";
+    } catch {
+      // Keep default text
+    }
+  };
+
   // 2. Apply Brand Config & Live Riyadh Status
   if (cfg) {
     const phoneDisplay = document.getElementById("phone-display-text");
     if (phoneDisplay) phoneDisplay.textContent = cfg.brand.phoneDisplay;
-
-    const footerAddr = document.getElementById("footer-address");
-    if (footerAddr) {
-      footerAddr.textContent = `${cfg.brand.addressFull} • جميع الأسعار بالريال السعودي شاملة الضريبة • السعرات الحرارية الموضحة وفق بيانات المطعم المعتمدة`;
-    }
 
     const socialIg = document.getElementById("social-instagram");
     if (socialIg && cfg.links.instagramUrl) socialIg.href = cfg.links.instagramUrl;
@@ -124,23 +168,7 @@
     const menuWaReserve = document.getElementById("menu-wa-reserve");
     if (menuWaReserve && cfg.links.whatsappUrl) menuWaReserve.href = cfg.links.whatsappUrl;
 
-    try {
-      const nowRiyadh = new Date(
-        new Date().toLocaleString("en-US", { timeZone: "Asia/Riyadh" })
-      );
-      const hour = nowRiyadh.getHours();
-      const isOpen = hour >= 12 || hour < 2;
-      const statusText = document.getElementById("open-status-text");
-      const dot = document.querySelector(".status-dot");
-      if (statusText) {
-        statusText.textContent = isOpen
-          ? "مفتوح الآن • حتى 2:00 فجراً"
-          : "يومياً 12:00 ظهراً – 2:00 فجراً";
-      }
-      if (dot) dot.style.backgroundColor = isOpen ? "#3a9668" : "#d7b46a";
-    } catch {
-      // Keep default text
-    }
+    updateOpenStatusText();
   }
 
   // 3. Toast & Copy Phone
@@ -170,9 +198,17 @@
       const rawPhone = cfg.brand.phoneDisplay.replace(/\s+/g, "");
       try {
         await navigator.clipboard.writeText(rawPhone);
-        showToast("تم نسخ رقم المطعم: " + cfg.brand.phoneDisplay);
+        showToast(
+          isEn()
+            ? "Phone number copied: " + cfg.brand.phoneDisplay
+            : "تم نسخ رقم المطعم: " + cfg.brand.phoneDisplay
+        );
       } catch {
-        showToast("رقم المطعم: " + cfg.brand.phoneDisplay);
+        showToast(
+          isEn()
+            ? "Phone: " + cfg.brand.phoneDisplay
+            : "رقم المطعم: " + cfg.brand.phoneDisplay
+        );
       }
     });
   }
@@ -195,10 +231,11 @@
   const createDishImage = (item, eager = false, sizePx = 94) => {
     const wrap = document.createElement("div");
     wrap.className = `dish-thumb-wrap${item.image ? "" : " is-fallback"}`;
+    const dishName = tItemName(item);
 
     const img = document.createElement("img");
     img.src = item.image || LOGO_FALLBACK;
-    img.alt = item.image ? item.name : `شعار متليك — ${item.name}`;
+    img.alt = item.image ? dishName : (isEn() ? `Matleek logo — ${dishName}` : `شعار متليك — ${dishName}`);
     img.width = sizePx;
     img.height = sizePx;
     img.decoding = "async";
@@ -222,14 +259,18 @@
 
   // 5. Open View-Only Photo Dish Lightbox (with Prev/Next & Swipe Navigation)
   const renderDishModalContent = (category, item) => {
-    if (dialogCatEl) dialogCatEl.textContent = category.title;
-    if (dialogTitleEl) dialogTitleEl.textContent = item.name;
+    const catTitle = tCatTitle(category);
+    const itemName = tItemName(item);
+    const itemNote = tItemNote(item);
+
+    if (dialogCatEl) dialogCatEl.textContent = catTitle;
+    if (dialogTitleEl) dialogTitleEl.textContent = itemName;
 
     if (dialogImgEl && dialogMediaWrap) {
       dialogImgEl.dataset.fallbackApplied = "";
       dialogMediaWrap.classList.toggle("is-fallback", !item.image);
       dialogImgEl.src = item.image || LOGO_FALLBACK;
-      dialogImgEl.alt = item.name;
+      dialogImgEl.alt = itemName;
       dialogImgEl.onerror = () => {
         if (dialogImgEl.dataset.fallbackApplied) return;
         dialogImgEl.dataset.fallbackApplied = "1";
@@ -243,36 +284,41 @@
       if (item.signature) {
         const b = document.createElement("span");
         b.className = "dish-badge dish-badge-sig";
-        b.textContent = "اختيار متليك";
+        b.textContent = isEn() ? "Chef's Pick" : "اختيار متليك";
         dialogBadgesEl.appendChild(b);
       }
       if (item.isKilo) {
         const k = document.createElement("span");
         k.className = "dish-badge dish-badge-kilo";
-        k.textContent = "صنف عائلي بالكيلو";
+        k.textContent = isEn() ? "Family 1 KG" : "صنف عائلي بالكيلو";
         dialogBadgesEl.appendChild(k);
       }
     }
 
     if (dialogNoteEl) {
       dialogNoteEl.textContent =
-        item.note || "يُحضّر طازجاً يومياً في مطعم متليك بحي الروضة، الرياض.";
+        itemNote ||
+        (isEn()
+          ? "Prepared fresh daily at Matleek Restaurant in Al Rawdah, Riyadh."
+          : "يُحضّر طازجاً يومياً في مطعم متليك بحي الروضة، الرياض.");
     }
 
     if (dialogPriceEl) {
+      const priceSuffix = isEn() ? " SAR" : " ر.س";
       if (window.MatleekMotion && Number.isFinite(Number(item.price))) {
-        window.MatleekMotion.animateCounter(dialogPriceEl, Number(item.price), { duration: 280, suffix: " ر.س" });
+        window.MatleekMotion.animateCounter(dialogPriceEl, Number(item.price), { duration: 280, suffix: priceSuffix });
       } else {
-        dialogPriceEl.textContent = `${item.price} ر.س`;
+        dialogPriceEl.textContent = formatPrice(item.price);
       }
     }
 
     if (dialogCalBoxEl && dialogCalEl) {
       if (item.calories !== undefined && item.calories !== null && item.calories !== "") {
+        const calSuffix = isEn() ? " kcal" : " سعرة حرارية";
         if (window.MatleekMotion && Number.isFinite(Number(item.calories))) {
-          window.MatleekMotion.animateCounter(dialogCalEl, Number(item.calories), { duration: 320, suffix: " سعرة حرارية" });
+          window.MatleekMotion.animateCounter(dialogCalEl, Number(item.calories), { duration: 320, suffix: calSuffix });
         } else {
-          dialogCalEl.textContent = `${item.calories} سعرة حرارية`;
+          dialogCalEl.textContent = `${item.calories}${calSuffix}`;
         }
         dialogCalBoxEl.hidden = false;
       } else {
@@ -282,7 +328,9 @@
     }
 
     if (dialogWaEl && cfg) {
-      const msg = `مرحباً متليك، أرغب بحجز طاولة لتجربة (${item.name}) من المنيو.`;
+      const msg = isEn()
+        ? `Hello Matleek, I'd like to reserve a table to try (${itemName}) from the menu.`
+        : `مرحباً متليك، أرغب بحجز طاولة لتجربة (${item.name}) من المنيو.`;
       dialogWaEl.href = `https://wa.me/${cfg.brand.phoneIntl}?text=${encodeURIComponent(msg)}`;
     }
 
@@ -400,32 +448,40 @@
   const renderMenu = () => {
     const totalAll = menuCategories.reduce((sum, c) => sum + c.items.length, 0);
     if (summaryFactEl) {
-      summaryFactEl.textContent = `${menuCategories.length} قسماً • ${formatItemCount(totalAll)}`;
+      summaryFactEl.textContent = isEn()
+        ? `${menuCategories.length} categories • ${formatItemCount(totalAll)}`
+        : `${menuCategories.length} قسماً • ${formatItemCount(totalAll)}`;
     }
 
     // Populate Signature Culinary Gallery
     if (sigTrack) {
       sigTrack.textContent = "";
       menuCategories.forEach((cat) => {
+        const catTitle = tCatTitle(cat);
         cat.items
           .filter((item) => item.signature)
           .forEach((item) => {
+            const dishName = tItemName(item);
             const card = document.createElement("button");
             card.type = "button";
             card.className = "sig-card";
             const calLabel = formatCalories(item.calories);
             card.setAttribute(
               "aria-label",
-              calLabel
-                ? `${item.name} — ${item.price} ريال سعودي، ${calLabel}`
-                : `${item.name} — ${item.price} ريال سعودي`
+              isEn()
+                ? calLabel
+                  ? `${dishName} — ${item.price} SAR, ${calLabel}`
+                  : `${dishName} — ${item.price} SAR`
+                : calLabel
+                  ? `${dishName} — ${item.price} ريال سعودي، ${calLabel}`
+                  : `${dishName} — ${item.price} ريال سعودي`
             );
 
             const media = document.createElement("div");
             media.className = "sig-media";
             const img = document.createElement("img");
             img.src = item.image || LOGO_FALLBACK;
-            img.alt = item.name;
+            img.alt = dishName;
             img.width = 184;
             img.height = 184;
             img.loading = "eager";
@@ -435,7 +491,7 @@
 
             const tag = document.createElement("span");
             tag.className = "sig-tag";
-            tag.textContent = cat.title;
+            tag.textContent = catTitle;
             media.appendChild(tag);
 
             const body = document.createElement("div");
@@ -443,14 +499,14 @@
 
             const name = document.createElement("p");
             name.className = "sig-name";
-            name.textContent = item.name;
+            name.textContent = dishName;
 
             const metaRow = document.createElement("div");
             metaRow.className = "sig-meta-row";
 
             const price = document.createElement("span");
             price.className = "sig-price";
-            price.textContent = `${item.price} ر.س`;
+            price.textContent = formatPrice(item.price);
             metaRow.appendChild(price);
 
             if (calLabel) {
@@ -478,6 +534,9 @@
     let globalDishIdx = 0;
 
     menuCategories.forEach((cat, idx) => {
+      const catTitle = tCatTitle(cat);
+      const catSub = tCatSub(cat);
+
       // Sticky Rail Link
       if (railList) {
         const li = document.createElement("li");
@@ -488,7 +547,7 @@
         if (idx === 0) link.setAttribute("aria-current", "true");
 
         const t = document.createElement("span");
-        t.textContent = cat.title;
+        t.textContent = catTitle;
         const c = document.createElement("span");
         c.className = "cat-pill-count";
         c.textContent = `(${cat.items.length})`;
@@ -510,7 +569,7 @@
         modalLink.href = `#cat-${cat.id}`;
 
         const label = document.createElement("span");
-        label.textContent = cat.title;
+        label.textContent = catTitle;
         const count = document.createElement("span");
         count.className = "cat-modal-count";
         count.textContent = `${cat.items.length}`;
@@ -539,13 +598,13 @@
         const h2 = document.createElement("h2");
         h2.id = `heading-${cat.id}`;
         h2.className = "section-title";
-        h2.textContent = cat.title;
+        h2.textContent = catTitle;
         copyWrap.appendChild(h2);
 
-        if (cat.subtitle) {
+        if (catSub) {
           const sub = document.createElement("p");
           sub.className = "section-sub";
-          sub.textContent = cat.subtitle;
+          sub.textContent = catSub;
           copyWrap.appendChild(sub);
         }
 
@@ -560,6 +619,8 @@
         const buildDishCard = (item) => {
           const eager = globalDishIdx < 6;
           globalDishIdx++;
+          const dishName = tItemName(item);
+          const dishNote = tItemNote(item);
 
           const btn = document.createElement("button");
           btn.type = "button";
@@ -567,9 +628,13 @@
           const calLabel = formatCalories(item.calories);
           btn.setAttribute(
             "aria-label",
-            calLabel
-              ? `${item.name} — ${item.price} ريال سعودي، ${calLabel}، عرض الصورة والتفاصيل`
-              : `${item.name} — ${item.price} ريال سعودي، عرض الصورة والتفاصيل`
+            isEn()
+              ? calLabel
+                ? `${dishName} — ${item.price} SAR, ${calLabel}, view photo and details`
+                : `${dishName} — ${item.price} SAR, view photo and details`
+              : calLabel
+                ? `${dishName} — ${item.price} ريال سعودي، ${calLabel}، عرض الصورة والتفاصيل`
+                : `${dishName} — ${item.price} ريال سعودي، عرض الصورة والتفاصيل`
           );
 
           btn.appendChild(createDishImage(item, eager, 94));
@@ -585,7 +650,7 @@
 
           const name = document.createElement("h3");
           name.className = "dish-name";
-          name.textContent = item.name;
+          name.textContent = dishName;
           headerRow.appendChild(name);
 
           if (item.signature || item.isKilo) {
@@ -594,13 +659,13 @@
             if (item.signature) {
               const s = document.createElement("span");
               s.className = "dish-badge dish-badge-sig";
-              s.textContent = "اختيار متليك";
+              s.textContent = isEn() ? "Chef's Pick" : "اختيار متليك";
               badges.appendChild(s);
             }
             if (item.isKilo) {
               const k = document.createElement("span");
               k.className = "dish-badge dish-badge-kilo";
-              k.textContent = "بالكيلو";
+              k.textContent = isEn() ? "1 KG" : "بالكيلو";
               badges.appendChild(k);
             }
             headerRow.appendChild(badges);
@@ -608,10 +673,10 @@
 
           titleWrap.appendChild(headerRow);
 
-          if (item.note) {
+          if (dishNote) {
             const note = document.createElement("p");
             note.className = "dish-note";
-            note.textContent = item.note;
+            note.textContent = dishNote;
             titleWrap.appendChild(note);
           }
 
@@ -623,7 +688,7 @@
 
           const price = document.createElement("span");
           price.className = "dish-price";
-          price.textContent = `${item.price} ر.س`;
+          price.textContent = formatPrice(item.price);
           priceGroup.appendChild(price);
 
           const calText = formatCalories(item.calories);
@@ -636,7 +701,7 @@
 
           const hint = document.createElement("span");
           hint.className = "dish-inspect-hint";
-          hint.textContent = "التفاصيل";
+          hint.textContent = isEn() ? "Details" : "التفاصيل";
 
           footerRow.appendChild(priceGroup);
           footerRow.appendChild(hint);
@@ -653,7 +718,7 @@
         if (hasSubgroups) {
           const grouped = new Map();
           cat.items.forEach((item) => {
-            const key = item.subgroup || "الأصناف";
+            const key = tSubgroup(item) || (isEn() ? "Items" : "الأصناف");
             if (!grouped.has(key)) grouped.set(key, []);
             grouped.get(key).push(item);
           });
@@ -699,13 +764,151 @@
     document.documentElement.style.setProperty("--sticky-offset", `${h}px`);
   };
 
-  renderMenu();
-  updateStickyOffset();
+  const applyStaticTranslations = () => {
+    const en = isEn();
+    const setText = (id, arText, enText) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = en ? enText : arText;
+    };
+
+    document.title = en
+      ? "Menu | MATLEEK Restaurant"
+      : "قائمة الطعام | مطعم متليـك — MATLEEK";
+
+    const skipLink = document.querySelector(".skip-link");
+    if (skipLink) skipLink.textContent = en ? "Skip to menu" : "تخطّي إلى قائمة الطعام";
+
+    setText("header-back-label", "الرئيسية والحجز", "Home & Booking");
+    setText("menu-heading", "قائمة متليـك", "MATLEEK Menu");
+
+    const heroLead = document.getElementById("menu-hero-lead");
+    if (heroLead && summaryFactEl) {
+      heroLead.textContent = "";
+      heroLead.appendChild(
+        document.createTextNode(
+          en
+            ? "Authentic Levantine dishes prepared fresh daily — "
+            : "تشكيلة شاميّة أصيلة محضّرة يومياً — "
+        )
+      );
+      heroLead.appendChild(summaryFactEl);
+      heroLead.appendChild(
+        document.createTextNode(
+          en
+            ? " with official VAT-inclusive prices."
+            : " بالأسعار الرسمية الشاملة لضريبة القيمة المضافة."
+        )
+      );
+    }
+
+    setText("phone-label", "الهاتف:", "Phone:");
+    if (copyPhoneBtn) {
+      copyPhoneBtn.setAttribute(
+        "aria-label",
+        en ? "Copy restaurant phone number" : "نسخ رقم هاتف المطعم"
+      );
+    }
+
+    setText("all-cats-label", "الأقسام", "Categories");
+    if (allCatsBtn) {
+      allCatsBtn.setAttribute("aria-label", en ? "View all categories" : "عرض جميع الأقسام");
+    }
+
+    setText("signatures-heading", "مختارات متليـك المميزة", "Matleek Signature Picks");
+    setText("signatures-sub", "أشهر الأطباق التي يوصي بها ضيوفنا", "Guest-favorite dishes recommended by our kitchen");
+    if (sigPrevBtn) {
+      sigPrevBtn.textContent = en ? "←" : "→";
+      sigPrevBtn.setAttribute("aria-label", en ? "Previous" : "السابق");
+    }
+    if (sigNextBtn) {
+      sigNextBtn.textContent = en ? "→" : "←";
+      sigNextBtn.setAttribute("aria-label", en ? "Next" : "التالي");
+    }
+
+    setText("hospitality-title", "تفضل بزيارتنا في حي الروضة", "Visit Us in Al Rawdah");
+    setText(
+      "hospitality-desc",
+      "جلسات عائلية خاصة ببارتشنات كاملة، وضيافة متجددة يومياً حتى الثانية فجراً.",
+      "Private family seating and daily Levantine hospitality until 2:00 AM."
+    );
+    setText("menu-wa-reserve", "حجز طاولة عبر واتساب", "Book a Table via WhatsApp");
+    setText("hospitality-home-link", "الروابط والموقع", "Links & Location");
+
+    const footerAddr = document.getElementById("footer-address");
+    if (footerAddr) {
+      footerAddr.textContent = en
+        ? "3233 Abdulrahman Al Ghafiqi St, Al Rawdah, Riyadh • All prices in SAR (VAT inclusive) • Calories per official restaurant data"
+        : `${cfg ? cfg.brand.addressFull : "3233 شارع عبدالرحمن الغافقي، حي الروضة، الرياض"} • جميع الأسعار بالريال السعودي شاملة الضريبة • السعرات الحرارية الموضحة وفق بيانات المطعم المعتمدة`;
+    }
+    setText("social-instagram", "إنستغرام", "Instagram");
+    setText("social-phone", "اتصال", "Call");
+    setText("footer-home-link", "الرئيسية", "Home");
+
+    setText("back-to-top-label", "الأعلى", "Top");
+    if (backToTopBtn) {
+      backToTopBtn.setAttribute("aria-label", en ? "Back to top" : "العودة إلى أعلى القائمة");
+    }
+
+    setText(
+      "cats-dialog-title",
+      `أقسام القائمة (${menuCategories.length})`,
+      `Menu Categories (${menuCategories.length})`
+    );
+    setText("dish-modal-price-label", "السعر المعتمد (شامل الضريبة)", "Official Price (VAT Inclusive)");
+    setText("dish-modal-cal-label", "السعرات الحرارية التقريبية", "Approximate Calories");
+    setText("dish-prev-btn", "→ السابق", "← Previous");
+    setText("dish-next-btn", "التالي ←", "Next →");
+    setText("dish-dialog-wa", "استفسار أو حجز طاولة عبر واتساب", "Inquire or Book via WhatsApp");
+    setText("dish-dialog-close-btn", "إغلاق", "Close");
+
+    if (langToggleBtn) {
+      langToggleBtn.setAttribute("aria-pressed", en ? "true" : "false");
+      langToggleBtn.setAttribute(
+        "aria-label",
+        en ? "التبديل إلى اللغة العربية" : "Switch menu language to English"
+      );
+    }
+    if (langLabelEl) {
+      langLabelEl.textContent = en ? "عربي" : "EN";
+    }
+  };
+
+  const applyLanguage = (lang, persist = false) => {
+    currentLang = lang === "en" ? "en" : "ar";
+    document.documentElement.lang = currentLang;
+    document.documentElement.dir = isEn() ? "ltr" : "rtl";
+
+    applyStaticTranslations();
+    applyTheme(document.documentElement.dataset.theme || "light", false);
+    updateOpenStatusText();
+    renderMenu();
+    updateStickyOffset();
+
+    if (dishDialog && dishDialog.open && activeModalCategory) {
+      renderDishModalContent(activeModalCategory, activeModalCategory.items[activeModalIdx]);
+    }
+
+    if (persist) {
+      try {
+        localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+      } catch {
+        // Ignore storage restrictions
+      }
+    }
+  };
+
+  if (langToggleBtn) {
+    langToggleBtn.addEventListener("click", () => {
+      applyLanguage(isEn() ? "ar" : "en", true);
+    });
+  }
+
+  applyLanguage(currentLang, false);
   if (window.MatleekMotion) {
     window.MatleekMotion.wireSmoothScroll();
     window.MatleekMotion.observeSectionHeaders(".menu-section");
     window.MatleekMotion.observeReveals("[data-reveal]");
-    window.MatleekMotion.wireMagnetic("#all-cats-btn, #theme-toggle-btn, #back-to-top-btn, #dish-dialog-wa");
+    window.MatleekMotion.wireMagnetic("#all-cats-btn, #lang-toggle-btn, #theme-toggle-btn, #back-to-top-btn, #dish-dialog-wa");
     window.MatleekMotion.wireDesktopCursorHalo();
   }
 
@@ -736,7 +939,9 @@
       cards.forEach((card, i) => {
         const item = catObj?.items?.[i];
         if (!item) return;
-        const textBlob = normalizeAr(`${item.name} ${item.note || ""} ${catObj.title}`);
+        const textBlob = normalizeAr(
+          `${item.name} ${item.nameEn || ""} ${item.note || ""} ${item.noteEn || ""} ${catObj.title} ${catObj.titleEn || ""}`
+        );
         const matchesQuery = !q || textBlob.includes(q);
         const matchesPill =
           currentFilter === "all" ||

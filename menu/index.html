@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:image" content="../assets/matleek-logo.png">
 
-  <!-- Prevent theme flash before first paint -->
+  <!-- Prevent theme & language flash before first paint -->
   <script>
     (() => {
       try {
@@ -22,6 +22,12 @@
         document.documentElement.dataset.theme = theme;
         const meta = document.getElementById("meta-theme-color");
         if (meta) meta.setAttribute("content", theme === "dark" ? "#061813" : "#F6F2E9");
+
+        const savedLang = localStorage.getItem("matleek_menu_lang");
+        if (savedLang === "en") {
+          document.documentElement.lang = "en";
+          document.documentElement.dir = "ltr";
+        }
       } catch (e) {}
     })();
   </script>
@@ -43,12 +49,15 @@
   <!-- Top Utility Header -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="../" class="header-back-btn">
-        <span aria-hidden="true">→</span>
-        <span>الرئيسية والحجز</span>
+      <a href="../" id="header-back-btn" class="header-back-btn">
+        <span class="header-back-arrow" aria-hidden="true">→</span>
+        <span id="header-back-label">الرئيسية والحجز</span>
       </a>
 
       <div class="header-actions">
+        <button type="button" id="lang-toggle-btn" class="lang-toggle-btn" aria-pressed="false" aria-label="Switch menu language to English">
+          <span id="lang-label">EN</span>
+        </button>
         <button type="button" id="theme-toggle-btn" class="theme-toggle-btn" aria-pressed="false" aria-label="تبديل المظهر بين النهاري والليلي">
           <span class="theme-icon" id="theme-icon" aria-hidden="true">☾</span>
           <span id="theme-label">الليلي</span>
@@ -75,7 +84,7 @@
         </div>
       </div>
 
-      <p class="hero-lead">
+      <p class="hero-lead" id="menu-hero-lead">
         تشكيلة شاميّة أصيلة محضّرة يومياً — <span id="menu-summary-fact">15 قسماً • 107 صنفاً</span> بالأسعار الرسمية الشاملة لضريبة القيمة المضافة.
       </p>
 
@@ -85,7 +94,7 @@
           <span id="open-status-text">مفتوح يومياً 12م – 2ص</span>
         </span>
         <button type="button" id="copy-phone-btn" class="meta-chip meta-chip-btn" aria-label="نسخ رقم هاتف المطعم">
-          <span>الهاتف:</span>
+          <span id="phone-label">الهاتف:</span>
           <span dir="ltr" id="phone-display-text">053 428 9723</span>
         </button>
       </div>
@@ -100,7 +109,7 @@
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M2 4h12M2 8h12M2 12h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
           </svg>
-          <span>الأقسام</span>
+          <span id="all-cats-label">الأقسام</span>
         </button>
 
         <nav class="cat-rail-nav" aria-label="أقسام المنيو">
@@ -120,7 +129,7 @@
       <div class="section-top-row">
         <div>
           <h2 id="signatures-heading" class="section-title">مختارات متليـك المميزة</h2>
-          <p class="section-sub">أشهر الأطباق التي يوصي بها ضيوفنا</p>
+          <p class="section-sub" id="signatures-sub">أشهر الأطباق التي يوصي بها ضيوفنا</p>
         </div>
         <div class="sig-nav-controls" aria-label="تمرير المختارات">
           <button type="button" id="sig-prev-btn" class="sig-nav-btn" aria-label="السابق">→</button>
@@ -154,12 +163,12 @@
     <!-- Subtle Hospitality Reservation Strip -->
     <aside class="hospitality-card" data-reveal aria-label="حجز الطاولات والعزائم">
       <div class="hospitality-copy">
-        <h2>تفضل بزيارتنا في حي الروضة</h2>
-        <p>جلسات عائلية خاصة ببارتشنات كاملة، وضيافة متجددة يومياً حتى الثانية فجراً.</p>
+        <h2 id="hospitality-title">تفضل بزيارتنا في حي الروضة</h2>
+        <p id="hospitality-desc">جلسات عائلية خاصة ببارتشنات كاملة، وضيافة متجددة يومياً حتى الثانية فجراً.</p>
       </div>
       <div class="hospitality-actions">
         <a id="menu-wa-reserve" href="https://wa.me/966534289723" target="_blank" rel="noopener noreferrer" class="btn-primary">حجز طاولة عبر واتساب</a>
-        <a href="../" class="btn-outline">الروابط والموقع</a>
+        <a href="../" id="hospitality-home-link" class="btn-outline">الروابط والموقع</a>
       </div>
     </aside>
   </main>
@@ -172,7 +181,7 @@
         <span aria-hidden="true">•</span>
         <a id="social-phone" href="tel:+966534289723">اتصال</a>
         <span aria-hidden="true">•</span>
-        <a href="../">الرئيسية</a>
+        <a href="../" id="footer-home-link">الرئيسية</a>
       </div>
     </div>
   </footer>
@@ -180,7 +189,7 @@
   <!-- Scroll-Aware Back to Top -->
   <button type="button" id="back-to-top-btn" class="back-to-top-btn" aria-label="العودة إلى أعلى القائمة" hidden>
     <span aria-hidden="true">↑</span>
-    <span>الأعلى</span>
+    <span id="back-to-top-label">الأعلى</span>
   </button>
 
   <!-- Quick Jump All-Categories Modal Sheet -->
@@ -212,12 +221,12 @@
         <p id="dish-dialog-note" class="dish-modal-note"></p>
 
         <div class="dish-modal-price-box">
-          <span>السعر المعتمد (شامل الضريبة)</span>
+          <span id="dish-modal-price-label">السعر المعتمد (شامل الضريبة)</span>
           <strong id="dish-dialog-price" class="tabular-price"></strong>
         </div>
 
         <div id="dish-dialog-cal-box" class="dish-modal-cal-box" hidden>
-          <span>السعرات الحرارية التقريبية</span>
+          <span id="dish-modal-cal-label">السعرات الحرارية التقريبية</span>
           <strong id="dish-dialog-cal" class="tabular-price"></strong>
         </div>
 
@@ -228,7 +237,7 @@
             <button type="button" id="dish-next-btn" class="dish-nav-btn">التالي ←</button>
           </div>
           <a id="dish-dialog-wa" href="https://wa.me/966534289723" target="_blank" rel="noopener noreferrer" class="btn-primary dialog-btn-full">استفسار أو حجز طاولة عبر واتساب</a>
-          <button type="submit" value="close" class="btn-outline dialog-btn-full">إغلاق</button>
+          <button type="submit" value="close" id="dish-dialog-close-btn" class="btn-outline dialog-btn-full">إغلاق</button>
         </div>
       </div>
     </form>
