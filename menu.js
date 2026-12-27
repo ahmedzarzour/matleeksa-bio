@@ -1031,8 +1031,6 @@
   }
 
   if (stickyNavShell && "IntersectionObserver" in window) {
-    const sections = sectionsContainer ? [...sectionsContainer.querySelectorAll(".menu-section")] : [];
-
     const updateScrollProgress = () => {
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
@@ -1041,6 +1039,9 @@
 
     const syncScrollSpy = () => {
       updateScrollProgress();
+      const sections = sectionsContainer
+        ? [...sectionsContainer.querySelectorAll(".menu-section:not([hidden])")]
+        : [];
       if (Date.now() < scrollSpyLockedUntil || !sections.length) return;
       if (window.scrollY < 180) {
         setActiveCategory(sections[0].dataset.catId, { centerPill: false });
