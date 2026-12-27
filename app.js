@@ -88,7 +88,7 @@
 
   const bookingState = {
     day: "اليوم",
-    seating: "عائلات (بارتشن خاص)",
+    seating: "عائلات",
     guests: "4 أشخاص",
     period: "عشاء (7م – 11م)",
     time: "8:30 مساءً",
