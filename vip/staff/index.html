@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>بوابة الكاشير والإدارة | نادي متليك VIP</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#124438" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../../motion.css" />
+  <link rel="stylesheet" href="staff.css" />
+</head>
+<body>
+  <div class="calm-backdrop" aria-hidden="true"></div>
+
+  <div class="staff-shell">
+    <header class="staff-topbar">
+      <div class="brand-lockup">
+        <img src="../../assets/matleek-logo.png" alt="شعار مطعم متليك" class="brand-avatar" width="38" height="38" />
+        <div class="brand-copy">
+          <strong>بوابة تشغيل متليك VIP</strong>
+          <span id="staff-role-label">شاشة الكاشير السريعة (&lt; 10 ثوانٍ)</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a href="../" class="pill-btn">بطاقة العميل</a>
+        <button type="button" id="btn-staff-logout" class="pill-btn pill-btn--danger is-hidden">تسجيل الخروج</button>
+      </div>
+    </header>
+
+    <main id="main-content" class="staff-main">
+      <div id="staff-status" class="status-banner is-hidden" role="status" aria-live="polite"></div>
+
+      <!-- LOGIN GATE -->
+      <section id="login-section" class="sheet-card login-card">
+        <h1>تسجيل دخول الطاقم والإدارة</h1>
+        <p class="muted-note">أدخل رمز الـ PIN المخصص للكاشير أو لمدير الصالة لفتح ماسح الكود ولوحة الزيارات.</p>
+        <form id="staff-login-form" class="staff-form" novalidate>
+          <div class="field-group">
+            <label for="staff-pin">رمز الدخول (PIN)</label>
+            <div class="pin-wrap">
+              <input
+                type="password"
+                id="staff-pin"
+                name="pin"
+                dir="ltr"
+                inputmode="numeric"
+                autocomplete="current-password"
+                pattern="\d{4,8}"
+                placeholder="••••••"
+                required
+              />
+              <button type="button" id="btn-toggle-pin" class="toggle-pin-btn" aria-pressed="false" aria-label="إظهار رمز الدخول">
+                إظهار
+              </button>
+            </div>
+          </div>
+          <button type="submit" id="btn-login-submit" class="btn-primary">دخول لبوابة الكاشير</button>
+        </form>
+      </section>
+
+      <!-- WORKSPACE (authenticated) -->
+      <section id="workspace-section" class="is-hidden">
+        <!-- Workspace Tabs (Admin tab only shown to Manager) -->
+        <nav class="workspace-nav" aria-label="أقسام بوابة الموظفين">
+          <button type="button" id="nav-cashier" class="ws-tab is-active" aria-pressed="true">
+            مسح وتسجيل زيارة
+          </button>
+          <button type="button" id="nav-admin" class="ws-tab is-hidden" aria-pressed="false">
+            لوحة المدير والتقارير
+          </button>
+          <button type="button" id="btn-open-enroll" class="ws-tab ws-tab--accent">
+            + تسجيل ضيف فوري
+          </button>
+        </nav>
+
+        <!-- TAB 1: CASHIER DESK -->
+        <div id="cashier-view" class="view-stack">
+          <section class="sheet-card">
+            <div class="search-head">
+              <h2>1. مسح QR أو البحث برقم الجوال</h2>
+              <button type="button" id="btn-camera-toggle" class="btn-outline" aria-expanded="false" aria-controls="camera-box">
+                فتح كاميرا مسح QR
+              </button>
+            </div>
+
+            <div id="camera-box" class="camera-box is-hidden">
+              <video id="qr-video" playsinline muted></video>
+              <canvas id="qr-canvas" class="is-hidden"></canvas>
+              <p class="muted-note">وجّه الكاميرا نحو باركود العميل ليُفتح ملفه تلقائياً.</p>
+            </div>
+
+            <search>
+              <form id="scan-form" class="scan-bar" novalidate>
+                <label for="scan-input" class="visually-hidden">امسح كود QR أو أدخل رقم الجوال أو رقم العضوية</label>
+                <input
+                  type="text"
+                  id="scan-input"
+                  name="q"
+                  dir="ltr"
+                  autocorrect="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  placeholder="امسح QR أو اكتب الجوال / آخر 4 أرقام / MTL-1001"
+                  enterkeyhint="search"
+                  required
+                />
+                <button type="submit" id="btn-scan-submit" class="btn-primary btn-scan">بحث فوري</button>
+              </form>
+            </search>
+
+            <!-- Candidate Picker if multiple phone suffixes match -->
+            <div id="candidates-list" class="candidates-list is-hidden"></div>
+          </section>
+
+          <!-- STEP 2: ACTIVE GUEST & INVOICE ENTRY -->
+          <section id="guest-card-panel" class="sheet-card is-hidden">
+            <div class="guest-header">
+              <div>
+                <span id="guest-tier-pill" class="tier-badge">—</span>
+                <h2 id="guest-name" class="guest-greeting">—</h2>
+                <p id="guest-meta" class="muted-note" dir="ltr">—</p>
+              </div>
+              <div class="guest-stats">
+                <div><span>الزيارات</span><strong id="guest-visits">0</strong></div>
+                <div><span>الإنفاق</span><strong id="guest-spend">0 ر.س</strong></div>
+              </div>
+            </div>
+
+            <div id="cooldown-banner" class="cooldown-banner">—</div>
+
+            <form id="visit-form" class="staff-form" novalidate>
+              <div class="invoice-grid">
+                <div class="field-group">
+                  <label for="visit-receipt">رقم فاتورة الكاشير (Receipt #) <span class="req">*</span></label>
+                  <input
+                    type="text"
+                    id="visit-receipt"
+                    name="receiptNumber"
+                    dir="ltr"
+                    autocorrect="off"
+                    autocapitalize="characters"
+                    spellcheck="false"
+                    placeholder="INV-4521"
+                    required
+                  />
+                </div>
+                <div class="field-group">
+                  <label for="visit-amount">مبلغ الفاتورة (ر.س) <span class="req">*</span></label>
+                  <input
+                    type="text"
+                    id="visit-amount"
+                    name="amountSar"
+                    dir="ltr"
+                    inputmode="decimal"
+                    placeholder="185"
+                    required
+                  />
+                </div>
+              </div>
+
+              <fieldset class="channel-fieldset">
+                <legend>قناة الطلب (تُستثنى تطبيقات التوصيل)</legend>
+                <div class="channel-radios">
+                  <label class="radio-pill">
+                    <input type="radio" name="channel" value="dine_in" checked />
+                    <span>داخل الصالة (Dine-in)</span>
+                  </label>
+                  <label class="radio-pill">
+                    <input type="radio" name="channel" value="takeaway" />
+                    <span>سفري مباشر (Takeaway)</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset class="rewards-fieldset">
+                <legend>تطبيق مكافأة على هذه الفاتورة (اختياري — لمرة واحدة)</legend>
+                <div id="staff-rewards-container" class="staff-rewards-list"></div>
+              </fieldset>
+
+              <label id="manager-override-wrap" class="override-row is-hidden">
+                <input type="checkbox" id="visit-override" name="managerOverride" />
+                <span>تجاوز قيد الـ 4 ساعات بصلاحية المدير (في الحالات الاستثنائية فقط)</span>
+              </label>
+
+              <div class="visit-actions">
+                <button type="submit" id="btn-record-visit" class="btn-primary">
+                  تسجيل الزيارة وتطبيق المكافأة
+                </button>
+                <button type="button" id="btn-clear-guest" class="btn-outline">مسح الشاشة</button>
+              </div>
+            </form>
+
+            <!-- Post-visit confirmation + WhatsApp guest notification -->
+            <div id="visit-receipt-result" class="result-box is-hidden">
+              <strong id="visit-result-text">تم تسجيل الزيارة بنجاح</strong>
+              <div class="result-links">
+                <a id="btn-notify-guest-wa" href="#" target="_blank" rel="noopener noreferrer" class="btn-gold-sm">
+                  إرسال تأكيد الزيارة للضيف عبر واتساب
+                </a>
+                <button type="button" id="btn-next-guest" class="btn-outline">الضيف التالي</button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- TAB 2: MANAGER ANALYTICS & WIN-BACK -->
+        <div id="admin-view" class="view-stack is-hidden">
+          <section class="sheet-card">
+            <div class="search-head">
+              <h2>ملخص أداء نادي متليك VIP</h2>
+              <div class="admin-tools">
+                <button type="button" id="btn-refresh-admin" class="btn-outline">تحديث</button>
+                <a href="/api/vip/admin/export" class="btn-primary btn-export">تصدير CSV (Power BI)</a>
+              </div>
+            </div>
+
+            <div class="kpi-grid" id="admin-kpi-grid"></div>
+            <div class="tier-breakdown" id="admin-tier-bars"></div>
+          </section>
+
+          <section class="sheet-card">
+            <div class="section-head">
+              <h2>قائمة الاستعادة (غائبون ≥ 30 يوماً أو لم يزوروا بعد)</h2>
+              <p class="muted-note">اضغط زر واتساب لإرسال رسالة دعوة بضيافة فتة ورق عنب أو لحم بعجين (صالحة 7 أيام).</p>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <caption>أعضاء يحتاجون دعوة استعادة</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">العضو</th>
+                    <th scope="col">المستوى</th>
+                    <th scope="col">الزيارات</th>
+                    <th scope="col">إجراء واتساب</th>
+                  </tr>
+                </thead>
+                <tbody id="winback-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="sheet-card">
+            <h2>أحدث الفواتير المسجلة + تنبيهات الحماية</h2>
+            <div class="table-scroll">
+              <table class="data-table">
+                <caption>آخر الزيارات المسجلة</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">الفاتورة</th>
+                    <th scope="col">العميل</th>
+                    <th scope="col">المبلغ</th>
+                    <th scope="col">القناة</th>
+                  </tr>
+                </thead>
+                <tbody id="recent-visits-tbody"></tbody>
+              </table>
+            </div>
+            <div id="audit-alerts-list" class="audit-list"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Walk-In Enroll Modal -->
+  <dialog id="enroll-dialog" class="staff-dialog" closedby="any" aria-labelledby="enroll-title">
+    <form id="enroll-form" class="dialog-inner" novalidate>
+      <div class="dialog-head">
+        <h1 id="enroll-title">تسجيل ضيف فوري من شاشة الكاشير</h1>
+        <button type="button" id="btn-close-enroll" class="close-x" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="field-group">
+        <label for="enroll-name">اسم الضيف <span class="req">*</span></label>
+        <input type="text" id="enroll-name" name="fullName" minlength="2" maxlength="60" required />
+      </div>
+      <div class="field-group">
+        <label for="enroll-phone">رقم الجوال السعودي <span class="req">*</span></label>
+        <input type="tel" id="enroll-phone" name="phone" dir="ltr" inputmode="tel" placeholder="05XXXXXXXX" required />
+      </div>
+      <div class="dialog-actions">
+        <button type="submit" id="btn-enroll-submit" class="btn-primary">تسجيل وفتح ملف الضيف</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="../vendor/jsQR.js"></script>
+  <script src="../../motion.js"></script>
+  <script src="staff.js"></script>
+</body>
+</html>

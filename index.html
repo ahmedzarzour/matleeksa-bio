@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>متليـك | MATLEEK — الضيافة الشامية</title>
+  <meta name="description" content="مطعم متليك للمأكولات والمشاوي الشامية في الرياض – حي الروضة. المنيو الرسمي، حجز طاولات العوائل بالبارتشن، والموقع.">
+  <meta name="theme-color" content="#143B32">
+
+  <meta property="og:title" content="متليـك | MATLEEK Restaurant">
+  <meta property="og:description" content="ضيافة شامية معاصرة ببارتشنات عائلية خاصة | حي الروضة، الرياض | يومياً 12م – 2ص">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/matleek-logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/png" href="assets/matleek-logo.png">
+  <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="calm-backdrop" aria-hidden="true"></div>
+
+  <div class="page-wrap">
+    <main class="sanctuary-sheet" aria-labelledby="brand-heading">
+      <!-- Top Serene Utility Strip -->
+      <header class="sheet-top">
+        <div class="hours-badge">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="open-status-text">مفتوح الآن حتى 2:00 فجراً</span>
+        </div>
+
+        <div class="top-actions">
+          <button type="button" id="copy-phone-btn" class="quiet-btn" aria-label="نسخ رقم هاتف المطعم">
+            <span dir="ltr" id="phone-display-text">053 428 9723</span>
+          </button>
+          <span class="sep" aria-hidden="true">•</span>
+          <button type="button" id="share-btn" class="quiet-btn" aria-label="مشاركة الصفحة">
+            <span>مشاركة</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Hero Crest & Headline -->
+      <section class="hero-block">
+        <img
+          src="assets/matleek-logo.png"
+          alt="شعار مطعم متليك"
+          width="82"
+          height="82"
+          fetchpriority="high"
+          class="brand-crest"
+        >
+        <p class="monogram" lang="en">MATLEEK · RIYADH</p>
+        <h1 id="brand-heading" class="hero-title">روح الشام، بتفاصيل تليق بك</h1>
+        <p id="brand-tagline" class="hero-sub">نكهات شامية نعتز بها، مكونات نختارها بعناية، وضيافة نهتم فيها بكل تفصيل من زيارتك.</p>
+
+        <div class="primary-actions">
+          <a id="link-menu" href="menu/" class="btn-solid">
+            <span>تصفح المنيو الرسمي</span>
+          </a>
+          <button type="button" id="btn-earth-location" class="btn-earth" aria-haspopup="dialog" aria-controls="location-dialog" aria-label="عرض موقع المطعم التفاعلي على خريطة العالم والاتجاهات">
+            <canvas id="earth-btn-canvas" class="earth-canvas earth-canvas--sm" aria-hidden="true"></canvas>
+            <span class="earth-btn-copy">
+              <strong>الموقع والاتجاهات</strong>
+              <span>حي الروضة، الرياض</span>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Why Matleek: Hospitality Pillars & Signature Dishes -->
+      <section class="why-band" data-reveal aria-labelledby="why-heading">
+        <div class="band-header">
+          <h2 id="why-heading">لماذا يختار ضيوفنا متليـك؟</h2>
+          <span>ضيافة حي الروضة</span>
+        </div>
+
+        <div class="why-pillars">
+          <div class="why-pillar" data-reveal data-reveal-delay="40">
+            <strong>نكهات من المطبخ الشامي</strong>
+            <span>أطباق تجمع بين المذاق الشامي المعروف وتنوع المائدة الحلبية والدمشقية.</span>
+          </div>
+          <div class="why-pillar" data-reveal data-reveal-delay="100">
+            <strong>عناية بالجودة والتفاصيل</strong>
+            <span>اختيار المكونات والعناية بتحضير كل طبق وتقديمه.</span>
+          </div>
+          <div class="why-pillar" data-reveal data-reveal-delay="160">
+            <strong>خصوصية وراحة</strong>
+            <span>جلسات عائلية خاصة توفر الخصوصية والراحة لضيوفنا.</span>
+          </div>
+          <div class="why-pillar" data-reveal data-reveal-delay="220">
+            <strong>ضيافة لكل المناسبات</strong>
+            <span>من الزيارات العائلية إلى الولائم وصواني العزائم والاجتماعات.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Compact, Calm Table Concierge -->
+      <section class="booking-band" data-reveal aria-labelledby="booking-heading">
+        <div class="band-header">
+          <h2 id="booking-heading">حجز طاولة عبر واتساب</h2>
+          <span>تأكيد مباشر وسريع</span>
+        </div>
+
+        <div class="booking-grid">
+          <div class="booking-field" role="group" aria-label="اليوم">
+            <span class="field-label">اليوم</span>
+            <div class="seg-group" data-group="day">
+              <button type="button" class="seg-pill is-selected" data-value="اليوم" aria-pressed="true">اليوم</button>
+              <button type="button" class="seg-pill" data-value="غداً" aria-pressed="false">غداً</button>
+              <button type="button" class="seg-pill" data-value="نهاية الأسبوع" aria-pressed="false">نهاية الأسبوع</button>
+            </div>
+          </div>
+
+          <div class="booking-field" role="group" aria-label="الجلسة">
+            <span class="field-label">الجلسة</span>
+            <div class="seg-group" data-group="seating">
+              <button type="button" class="seg-pill is-selected" data-value="عائلات (بارتشن خاص)" aria-pressed="true">عائلات ببارتشن</button>
+              <button type="button" class="seg-pill" data-value="أفراد" aria-pressed="false">أفراد</button>
+            </div>
+          </div>
+
+          <div class="booking-field" role="group" aria-label="الضيوف">
+            <span class="field-label">الضيوف</span>
+            <div class="seg-group" data-group="guests">
+              <button type="button" class="seg-pill" data-value="شخصين" aria-pressed="false">2</button>
+              <button type="button" class="seg-pill is-selected" data-value="4 أشخاص" aria-pressed="true">4</button>
+              <button type="button" class="seg-pill" data-value="6+ أشخاص (عائلة)" aria-pressed="false">+6</button>
+            </div>
+          </div>
+
+          <div class="booking-field" role="group" aria-label="الفترة">
+            <span class="field-label">الفترة</span>
+            <div class="seg-group" data-group="period">
+              <button type="button" class="seg-pill" data-value="غداء (12م – 4م)" data-period-key="lunch" aria-pressed="false">غداء 12م–4م</button>
+              <button type="button" class="seg-pill is-selected" data-value="عشاء (7م – 11م)" data-period-key="dinner" aria-pressed="true">عشاء 7م–11م</button>
+              <button type="button" class="seg-pill" data-value="سهرة (بعد 11م)" data-period-key="late" aria-pressed="false">سهرة 11م–2ص</button>
+            </div>
+          </div>
+
+          <div class="booking-field booking-field--wide" role="group" aria-label="الساعة المفضلة">
+            <span class="field-label">الوقت</span>
+            <div id="time-slots-group" class="seg-group" data-group="time">
+              <button type="button" class="seg-pill" data-value="7:30 مساءً" aria-pressed="false">7:30 م</button>
+              <button type="button" class="seg-pill is-selected" data-value="8:30 مساءً" aria-pressed="true">8:30 م</button>
+              <button type="button" class="seg-pill" data-value="9:30 مساءً" aria-pressed="false">9:30 م</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="booking-summary" class="booking-summary" aria-live="polite">
+          <span class="summary-dot" aria-hidden="true"></span>
+          <span class="summary-prefix">تُعبّأ في رسالة واتساب:</span>
+          <span id="booking-summary-text">اليوم • عائلات (بارتشن خاص) • 4 أشخاص • 8:30 مساءً</span>
+        </div>
+
+        <a id="dynamic-wa-btn" href="https://wa.me/966534289723?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%85%D8%AA%D9%84%D9%8A%D9%83%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%AD%D8%AC%D8%B2%20%D8%B7%D8%A7%D9%88%D9%84%D8%A9%3A%0A%E2%80%A2%20%D8%A7%D9%84%D9%8A%D9%88%D9%85%3A%20%D8%A7%D9%84%D9%8A%D9%88%D9%85%0A%E2%80%A2%20%D8%A7%D9%84%D8%AC%D9%84%D8%B3%D8%A9%3A%20%D8%B9%D8%A7%D8%A6%D9%84%D8%A7%D8%AA%20(%D8%A8%D8%A7%D8%B1%D8%AA%D8%B4%D9%86%20%D8%AE%D8%A7%D8%B5)%0A%E2%80%A2%20%D8%B9%D8%AF%D8%AF%20%D8%A7%D9%84%D8%B6%D9%8A%D9%88%D9%81%3A%204%20%D8%A3%D8%B4%D8%AE%D8%A7%D8%B5%0A%E2%80%A2%20%D8%A7%D9%84%D9%81%D8%AA%D8%B1%D8%A9%20%D9%88%D8%A7%D9%84%D9%88%D9%82%D8%AA%3A%20%D8%B9%D8%B4%D8%A7%D8%A1%20(7%D9%85%20%E2%80%93%2011%D9%85)%20%E2%80%94%208%3A30%20%D9%85%D8%B3%D8%A7%D8%A1%D9%8B" target="_blank" rel="noopener noreferrer" class="booking-cta">
+          <span>إرسال طلب الحجز عبر واتساب</span>
+          <span class="cta-arrow" aria-hidden="true">←</span>
+        </a>
+      </section>
+
+      <!-- Gentle Unified Services Directory -->
+      <nav class="links-band" aria-label="الخدمات والروابط السريعة">
+        <ul class="clean-links">
+          <li id="item-hungerstation" data-reveal data-reveal-delay="40">
+            <a id="link-hungerstation" href="https://hungerstation.go.link/?c=SA&amp;s=c&amp;v=95321&amp;so=mls&amp;adj_t=1sdhhuza_1spi9ypp&amp;adj_og_title=%D9%85%D8%B7%D8%B9%D9%85+%D9%85%D8%AA%D9%84%D9%8A%D9%83+%D9%84%D9%84%D9%85%D8%A3%D9%83%D9%88%D9%84%D8%A7%D8%AA+%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%8A%D8%A9&amp;adj_og_image=https://images.deliveryhero.io/image/hungerstation/restaurant/logo_ar/cb53f2c57dc317e24a8fb0b7e8d43f56.png" target="_blank" rel="noopener noreferrer" class="clean-row">
+              <div class="row-copy">
+                <strong>الطلب والتوصيل عبر هنقرستيشن</strong>
+                <span>توصيل منزلي ساخن بأواني محكمة</span>
+              </div>
+              <span class="row-action">اطلب الآن</span>
+            </a>
+          </li>
+
+          <li>
+            <a id="link-whatsapp-direct" href="https://wa.me/966534289723" target="_blank" rel="noopener noreferrer" class="clean-row">
+              <div class="row-copy">
+                <strong>واتساب الولائم وطلبات الكيلو</strong>
+                <span>تنسيق صواني العزائم والاجتماعات</span>
+              </div>
+              <span class="row-action">تواصل مباشر</span>
+            </a>
+          </li>
+
+          <li>
+            <button type="button" id="btn-reviews" class="clean-row clean-row-btn" aria-haspopup="dialog" aria-controls="reviews-dialog">
+              <div class="row-copy">
+                <strong>آراء وتقييمات الضيوف على خرائط جوجل</strong>
+                <span>تصفّح آراء الضيوف أو أضف تقييمك مباشرة على Google Maps</span>
+              </div>
+              <span class="row-action">آراء جوجل ★</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Subtle VIP Invitation Strip -->
+      <button type="button" id="btn-vip" class="vip-whisper" data-reveal aria-label="نادي أصدقاء متليك VIP — قريباً">
+        <span class="vip-left">
+          <strong>متليـك ◆◆ <span lang="en">VIP CLUB</span></strong>
+          <span>بطاقة ضيافة رقمية ومكافآت على كل زيارة لصالة الروضة</span>
+        </span>
+        <span class="vip-tag">قريباً</span>
+      </button>
+
+      <!-- Quiet Footer -->
+      <footer class="sheet-footer" data-reveal>
+        <span id="footer-address">3233 شارع عبدالرحمن الغافقي، حي الروضة، الرياض</span>
+        <div class="footer-social">
+          <a id="social-instagram" href="https://www.instagram.com/matleeksa/" target="_blank" rel="noopener noreferrer">إنستغرام</a>
+          <span aria-hidden="true">•</span>
+          <a id="social-phone" href="tel:+966534289723">اتصال</a>
+          <span class="email-sep" aria-hidden="true">•</span>
+          <a id="social-email" href="mailto:Matleeksa@gmail.com">بريد</a>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Native Interactive Earth Location Dialog -->
+  <dialog id="location-dialog" class="brand-dialog location-dialog" closedby="any" aria-labelledby="location-dialog-title">
+    <form method="dialog" class="dialog-inner location-dialog-inner">
+      <div class="dialog-header">
+        <h2 id="location-dialog-title">موقع مطعم متليـك — الرياض</h2>
+        <button type="submit" value="close" class="dialog-close" aria-label="إغلاق">✕</button>
+      </div>
+
+      <div class="earth-stage">
+        <canvas id="earth-dialog-canvas" class="earth-canvas earth-canvas--lg" role="img" aria-label="كرة أرضية ثلاثية الأبعاد تفاعلية تحدد موقع مطعم متليك في الرياض"></canvas>
+        <div class="earth-stage-hud">
+          <span class="earth-city-pill">الرياض • حي الروضة</span>
+          <button type="button" id="recenter-earth-btn" class="earth-recenter-btn">إعادة التمركز على الرياض</button>
+        </div>
+        <span class="earth-drag-hint">اسحب الكرة لتدوير العالم أو اضغط للعودة للرياض</span>
+      </div>
+
+      <div class="location-card-info">
+        <strong>3233 شارع عبدالرحمن الغافقي، حي الروضة، الرياض 13213</strong>
+        <span dir="ltr" class="location-coords">24.7474° N, 46.7611° E</span>
+      </div>
+
+      <div class="dialog-actions">
+        <a id="link-maps" href="https://www.google.com/maps/dir/?api=1&destination=24.7473772,46.7611139&destination_place_id=ChIJC6t0bgABLz4RZi-XPN0pddA" target="_blank" rel="noopener noreferrer" class="btn-solid dialog-full">
+          فتح الاتجاهات في خرائط جوجل (Google Maps)
+        </a>
+        <div class="dialog-split">
+          <a id="link-apple-maps" href="https://maps.apple.com/?ll=24.7473772,46.7611139&q=%D9%85%D8%B7%D8%B9%D9%85+%D9%85%D8%AA%D9%84%D9%8A%D9%83" target="_blank" rel="noopener noreferrer" class="btn-soft">
+            خرائط آبل
+          </a>
+          <button type="button" id="copy-location-btn" class="btn-soft">
+            نسخ الموقع والعنوان
+          </button>
+        </div>
+        <button type="submit" value="close" class="dialog-cancel">إغلاق</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Native Google Maps Reviews Dialog -->
+  <dialog id="reviews-dialog" class="brand-dialog" closedby="any" aria-labelledby="reviews-dialog-title">
+    <form method="dialog" class="dialog-inner">
+      <div class="dialog-header">
+        <h2 id="reviews-dialog-title">تقييمات ضيوف متليـك — خرائط جوجل</h2>
+        <button type="submit" value="close" class="dialog-close" aria-label="إغلاق">✕</button>
+      </div>
+      <p class="dialog-lead">تُعرض جميع الآراء وتُضاف مباشرة عبر صفحة مطعم متليك الرسمية في خرائط جوجل (Google Maps):</p>
+      <div class="dialog-actions">
+        <a id="link-review" href="https://search.google.com/local/reviews?placeid=ChIJC6t0bgABLz4RZi-XPN0pddA" target="_blank" rel="noopener noreferrer" class="btn-solid dialog-full">
+          قراءة جميع الآراء على خرائط جوجل ↗
+        </a>
+        <a id="link-write-review" href="https://search.google.com/local/writereview?placeid=ChIJC6t0bgABLz4RZi-XPN0pddA" target="_blank" rel="noopener noreferrer" class="btn-soft dialog-full">
+          أضف تقييمك على خرائط جوجل ★
+        </a>
+        <a id="link-review-maps" href="https://maps.app.goo.gl/ArK9PrnWVmwtck3s5?g_st=ic" target="_blank" rel="noopener noreferrer" class="btn-soft dialog-full">
+          فتح صفحة المطعم في Google Maps
+        </a>
+        <button type="submit" value="close" class="dialog-cancel">إغلاق</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Native VIP Preview Dialog -->
+  <dialog id="vip-dialog" class="brand-dialog" closedby="any" aria-labelledby="vip-dialog-title">
+    <form method="dialog" class="dialog-inner">
+      <div class="dialog-header">
+        <h2 id="vip-dialog-title">نادي أصدقاء متليك VIP — قريباً</h2>
+        <button type="submit" value="close" class="dialog-close" aria-label="إغلاق">✕</button>
+      </div>
+      <p class="dialog-lead">نعمل حالياً على تجهيز بطاقة الضيافة الرقمية لنادي أصدقاء متليك، وستكون متاحة قريباً لضيوفنا في صالة الروضة.</p>
+      <div class="dialog-actions">
+        <a id="dialog-wa-link" href="https://wa.me/966534289723" target="_blank" rel="noopener noreferrer" class="btn-solid dialog-full">احجز طاولتك الآن عبر واتساب</a>
+        <button type="submit" value="close" class="dialog-cancel">إغلاق</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="links.config.js"></script>
+  <script src="motion.js" defer></script>
+  <script src="earth.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

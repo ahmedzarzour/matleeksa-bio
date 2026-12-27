@@ -1,0 +1,25 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/*.mjs": {
+      "maxDuration": 15
+    },
+    "api/vip/*.mjs": {
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [
+    { "source": "/api/vip/health", "destination": "/api/vip/member?op=health" },
+    { "source": "/api/vip/register", "destination": "/api/vip/member?op=register" },
+    { "source": "/api/vip/lookup", "destination": "/api/vip/member?op=lookup" },
+    { "source": "/api/vip/staff/login", "destination": "/api/vip/staff?op=login" },
+    { "source": "/api/vip/staff/logout", "destination": "/api/vip/staff?op=logout" },
+    { "source": "/api/vip/staff/me", "destination": "/api/vip/staff?op=me" },
+    { "source": "/api/vip/staff/scan", "destination": "/api/vip/staff?op=scan" },
+    { "source": "/api/vip/staff/visit", "destination": "/api/vip/staff?op=visit" },
+    { "source": "/api/vip/staff/enroll", "destination": "/api/vip/staff?op=enroll" },
+    { "source": "/api/vip/admin/overview", "destination": "/api/vip/admin?op=overview" },
+    { "source": "/api/vip/admin/export", "destination": "/api/vip/admin?op=export" },
+    { "source": "/api/vip/admin/delete", "destination": "/api/vip/admin?op=delete" }
+  ]
+}

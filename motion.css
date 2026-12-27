@@ -1,0 +1,327 @@
+/* ==========================================================================
+ * MATLEEK MOTION SYSTEM
+ * Shared Tokens • Cross-Document View Transitions • Top-Layer Dialogs
+ * All motion respects prefers-reduced-motion and stays on compositor props.
+ * ========================================================================== */
+
+:root {
+  --ease-out-premium: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.38, 0.64, 1);
+  --ease-in-exit: cubic-bezier(0.32, 0, 0.67, 0);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --dur-press: 120ms;
+  --dur-quick: 180ms;
+  --dur-standard: 340ms;
+  --dur-slow: 520ms;
+}
+
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --ease-spring: linear(
+      0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%,
+      1.017, 1.077, 1.102 25.3%, 1.101, 1.084 31.3%, 1.014 42.3%,
+      0.992 50%, 0.999 66.7%, 1
+    );
+  }
+}
+
+/* Cross-Document MPA Transitions & Crest Continuity */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  .brand-crest,
+  .hero-logo,
+  .brand-avatar {
+    view-transition-name: matleek-crest;
+  }
+
+  ::view-transition-old(root) {
+    animation: matleekPageOut 200ms var(--ease-in-exit) both;
+  }
+
+  ::view-transition-new(root) {
+    animation: matleekPageIn 300ms var(--ease-out-premium) both;
+  }
+
+  ::view-transition-group(matleek-crest) {
+    animation-duration: 360ms;
+    animation-timing-function: var(--ease-out-premium);
+  }
+}
+
+@keyframes matleekPageOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes matleekPageIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes matleekAmbientPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(58, 150, 104, 0.42);
+  }
+  65% {
+    box-shadow: 0 0 0 6px rgba(58, 150, 104, 0);
+  }
+}
+
+@keyframes matleekEntranceLift {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Live Open Status Ambient Dot */
+@media (prefers-reduced-motion: no-preference) {
+  .status-dot {
+    animation: matleekAmbientPulse 2.8s var(--ease-smooth) infinite;
+  }
+}
+
+/* Top-Layer <dialog> Transitions (with Safari/Firefox [data-closing] fallback) */
+dialog.brand-dialog,
+dialog.qr-dialog,
+dialog.staff-dialog {
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 240ms;
+  transition-timing-function: var(--ease-out-premium);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.brand-dialog,
+  dialog.qr-dialog,
+  dialog.staff-dialog {
+    transform: translate3d(0, 12px, 0) scale(0.97);
+  }
+}
+
+:is(dialog.brand-dialog[open], dialog.qr-dialog[open], dialog.staff-dialog[open]):where(:not([data-closing])) {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(dialog.brand-dialog[open], dialog.qr-dialog[open], dialog.staff-dialog[open]):where(:not([data-closing])) {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@starting-style {
+  :is(dialog.brand-dialog[open], dialog.qr-dialog[open], dialog.staff-dialog[open]):where(:not([data-closing])) {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @starting-style {
+    :is(dialog.brand-dialog[open], dialog.qr-dialog[open], dialog.staff-dialog[open]):where(:not([data-closing])) {
+      transform: translate3d(0, 12px, 0) scale(0.97);
+    }
+  }
+}
+
+dialog.brand-dialog::backdrop,
+dialog.qr-dialog::backdrop,
+dialog.staff-dialog::backdrop {
+  background-color: rgba(6, 20, 16, 0);
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 240ms;
+  transition-timing-function: var(--ease-out-premium);
+  transition-behavior: allow-discrete;
+}
+
+:is(dialog.brand-dialog[open], dialog.qr-dialog[open], dialog.staff-dialog[open]):where(:not([data-closing]))::backdrop {
+  background-color: rgba(6, 20, 16, 0.74);
+}
+
+@starting-style {
+  :is(dialog.brand-dialog[open], dialog.qr-dialog[open], dialog.staff-dialog[open]):where(:not([data-closing]))::backdrop {
+    background-color: rgba(6, 20, 16, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.brand-dialog,
+  dialog.qr-dialog,
+  dialog.staff-dialog,
+  dialog.brand-dialog::backdrop,
+  dialog.qr-dialog::backdrop,
+  dialog.staff-dialog::backdrop {
+    transition-duration: 100ms;
+  }
+
+  .matleek-cursor-halo {
+    display: none !important;
+  }
+}
+
+/* Desktop-Only Subtle Brass Cursor Halo (Non-blocking, Native Cursor Preserved) */
+.matleek-cursor-halo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(184, 149, 82, 0.55);
+  background: radial-gradient(circle, rgba(184, 149, 82, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  transform: translate3d(-100px, -100px, 0) scale(1);
+  transition:
+    opacity 180ms ease,
+    transform 180ms var(--ease-out-premium),
+    border-color 180ms ease,
+    background-color 180ms ease;
+  will-change: transform, opacity;
+}
+
+.matleek-cursor-halo.is-visible {
+  opacity: 1;
+}
+
+.matleek-cursor-halo.is-interactive {
+  transform: translate3d(var(--cx, -100px), var(--cy, -100px), 0) scale(1.45);
+  border-color: rgba(220, 192, 130, 0.85);
+  background: radial-gradient(circle, rgba(220, 192, 130, 0.14) 0%, transparent 72%);
+}
+
+/* Scroll-Triggered Progressive Reveal */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+    transition:
+      opacity 480ms var(--ease-out-premium),
+      transform 520ms var(--ease-out-premium);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+
+  [data-reveal="scale"] {
+    transform: translate3d(0, 12px, 0) scale(0.97);
+  }
+
+  [data-reveal].is-revealed {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    will-change: auto;
+  }
+}
+
+/* Tactile Brass Sheen Sweep + Touch Tap Feedback (Desktop Hover + Mobile Touch) */
+@media (prefers-reduced-motion: no-preference) {
+  .btn-solid,
+  .btn-soft,
+  .btn-earth,
+  .booking-cta,
+  .clean-row,
+  .vip-whisper,
+  .why-pillar,
+  .why-photo-card,
+  .seg-pill,
+  .quiet-btn,
+  .footer-social a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .btn-solid,
+  .booking-cta,
+  .vip-whisper {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-solid::after,
+  .booking-cta::after,
+  .vip-whisper::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      110deg,
+      transparent 20%,
+      rgba(255, 255, 255, 0.18) 48%,
+      rgba(220, 192, 130, 0.16) 54%,
+      transparent 80%
+    );
+    transform: translate3d(120%, 0, 0);
+    transition: transform 520ms var(--ease-out-premium);
+    pointer-events: none;
+  }
+
+  .btn-solid.is-pressed::after,
+  .booking-cta.is-pressed::after,
+  .vip-whisper.is-pressed::after {
+    transform: translate3d(-120%, 0, 0);
+  }
+
+  .btn-solid.is-pressed,
+  .btn-soft.is-pressed,
+  .btn-earth.is-pressed,
+  .booking-cta.is-pressed,
+  .seg-pill.is-pressed,
+  .quiet-btn.is-pressed,
+  .footer-social a.is-pressed {
+    transform: scale(0.975);
+  }
+
+  .clean-row.is-pressed,
+  .why-pillar.is-pressed {
+    transform: scale(0.985);
+    background-image: radial-gradient(
+      circle at var(--tap-x, 50%) var(--tap-y, 50%),
+      rgba(184, 149, 82, 0.16) 0%,
+      rgba(184, 149, 82, 0.04) 42%,
+      transparent 70%
+    );
+  }
+
+  .why-pillar.is-scroll-focused {
+    border-color: rgba(184, 149, 82, 0.34);
+    box-shadow: 0 10px 24px -14px rgba(10, 44, 34, 0.18);
+    transform: translate3d(0, -2px, 0);
+  }
+
+  .why-photo-card.is-scroll-focused img {
+    transform: scale(1.03);
+    transition: transform 480ms var(--ease-out-premium);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .btn-solid:hover::after,
+  .booking-cta:hover::after,
+  .vip-whisper:hover::after {
+    transform: translate3d(-120%, 0, 0);
+  }
+}

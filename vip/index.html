@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>نادي أصدقاء متليك VIP | بطاقة الضيافة الرقمية</title>
+  <meta name="description" content="سجّل في نادي أصدقاء متليك VIP في حي الروضة بالرياض واحصل على بطاقة ضيافة رقمية فورية ومكافآت على كل زيارة." />
+  <meta name="theme-color" content="#124438" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../motion.css" />
+  <link rel="stylesheet" href="vip.css" />
+</head>
+<body>
+  <div class="calm-backdrop" aria-hidden="true"></div>
+
+  <div class="vip-shell">
+    <header class="vip-topbar">
+      <div class="topbar-nav">
+        <a href="../" class="nav-pill">← الرئيسية</a>
+        <a href="../menu/" class="nav-pill nav-pill--gold">تصفح المنيو</a>
+      </div>
+      <div class="brand-lockup">
+        <img src="../assets/matleek-logo.png" alt="شعار مطعم متليك" class="brand-avatar" width="38" height="38" />
+        <div class="brand-copy">
+          <strong>نادي أصدقاء متليك VIP</strong>
+          <span>فرع حي الروضة — الرياض</span>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="vip-main">
+      <!-- Live status announcements -->
+      <div id="status-banner" class="status-banner is-hidden" role="status" aria-live="polite"></div>
+
+      <!-- SECTION 1: Registration / Lookup Gateway (shown when no active card is loaded) -->
+      <section id="gateway-section" class="sheet-card">
+        <div class="hero-intro">
+          <span class="kicker-tag">بطاقة ضيافة فورية بدون تطبيق</span>
+          <h1>احصل على بطاقة <span lang="en">Matleek VIP</span> خلال 20 ثانية</h1>
+          <p class="lead">
+            سجّل برقم جوالك لتصدر لك بطاقة ضيافة رقمية بكود <span lang="en">QR</span> خاص، تبدأ من أول زيارة بموهيتو متليك أو شاي فاخر وتتصاعد حتى أولوية حجز بارتشنات العوائل.
+          </p>
+        </div>
+
+        <div class="mode-tabs" role="tablist" aria-label="اختيار إجراء العضوية">
+          <button type="button" role="tab" id="tab-register" aria-selected="true" aria-controls="panel-register" class="mode-tab is-active">
+            تسجيل عضو جديد
+          </button>
+          <button type="button" role="tab" id="tab-lookup" aria-selected="false" aria-controls="panel-lookup" class="mode-tab">
+            لديّ بطاقة بالفعل
+          </button>
+        </div>
+
+        <!-- Register Form -->
+        <div id="panel-register" role="tabpanel" aria-labelledby="tab-register">
+          <form id="register-form" class="vip-form" novalidate>
+            <div class="field-group">
+              <label for="reg-name">الاسم الكامل أو اللقب <span class="req-mark" aria-hidden="true">*</span></label>
+              <span id="reg-name-hint" class="field-hint">يُستخدم للترحيب بك داخل الصالة وعلى بطاقتك الرقمية (مثال: أبو فهد).</span>
+              <input
+                type="text"
+                id="reg-name"
+                name="fullName"
+                autocomplete="name"
+                aria-describedby="reg-name-hint"
+                minlength="2"
+                maxlength="60"
+                enterkeyhint="next"
+                required
+              />
+            </div>
+
+            <div class="field-group">
+              <label for="reg-phone">رقم الجوال السعودي <span class="req-mark" aria-hidden="true">*</span></label>
+              <span id="reg-phone-hint" class="field-hint">صيغة 05XXXXXXXX — جوال واحد لكل عضوية لمنع تكرار الحسابات.</span>
+              <input
+                type="tel"
+                id="reg-phone"
+                name="phone"
+                dir="ltr"
+                inputmode="tel"
+                autocomplete="tel-national"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                aria-describedby="reg-phone-hint"
+                placeholder="05XXXXXXXX"
+                enterkeyhint="next"
+                required
+              />
+            </div>
+
+            <fieldset class="birth-fieldset">
+              <legend>يوم وشهر الميلاد (اختياري — لهدية يوم الميلاد بدون طلب السنة)</legend>
+              <div class="birth-grid">
+                <div class="field-group field-group--compact">
+                  <label for="reg-bday">اليوم</label>
+                  <select id="reg-bday" name="birthDay">
+                    <option value="">—</option>
+                  </select>
+                </div>
+                <div class="field-group field-group--compact">
+                  <label for="reg-bmonth">الشهر</label>
+                  <select id="reg-bmonth" name="birthMonth">
+                    <option value="">—</option>
+                    <option value="1">1 - يناير</option>
+                    <option value="2">2 - فبراير</option>
+                    <option value="3">3 - مارس</option>
+                    <option value="4">4 - أبريل</option>
+                    <option value="5">5 - مايو</option>
+                    <option value="6">6 - يونيو</option>
+                    <option value="7">7 - يوليو</option>
+                    <option value="8">8 - أغسطس</option>
+                    <option value="9">9 - سبتمبر</option>
+                    <option value="10">10 - أكتوبر</option>
+                    <option value="11">11 - نوفمبر</option>
+                    <option value="12">12 - ديسمبر</option>
+                  </select>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="consent-row">
+              <input type="checkbox" id="reg-optin" name="whatsappOptIn" checked required />
+              <label for="reg-optin">أوافق على حفظ بطاقتي واستلام إشعارات الضيافة والمكافآت عبر واتساب (متوافق مع الخصوصية <span lang="en">PDPL</span>).</label>
+            </div>
+
+            <button type="submit" id="btn-submit-register" class="btn-primary">
+              إصدار بطاقة VIP الآن
+            </button>
+          </form>
+        </div>
+
+        <!-- Existing Member Lookup Form -->
+        <div id="panel-lookup" role="tabpanel" aria-labelledby="tab-lookup" hidden>
+          <search>
+            <form id="lookup-form" class="vip-form" novalidate>
+              <div class="field-group">
+                <label for="lookup-query">رقم الجوال أو رقم العضوية <span class="req-mark" aria-hidden="true">*</span></label>
+                <span id="lookup-hint" class="field-hint">أدخل 05XXXXXXXX أو رقم عضويتك مثل MTL-1001 لعرض بطاقتك الحية.</span>
+                <input
+                  type="text"
+                  id="lookup-query"
+                  name="query"
+                  dir="ltr"
+                  inputmode="text"
+                  autocomplete="tel"
+                  autocorrect="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  aria-describedby="lookup-hint"
+                  placeholder="05XXXXXXXX / MTL-1001"
+                  enterkeyhint="search"
+                  required
+                />
+              </div>
+              <button type="submit" id="btn-submit-lookup" class="btn-primary">
+                فتح بطاقتي الرقمية
+              </button>
+            </form>
+          </search>
+        </div>
+      </section>
+
+      <!-- SECTION 2: Live Digital Pass (shown when member is registered/loaded) -->
+      <section id="pass-section" class="is-hidden" aria-label="بطاقة العضوية الرقمية">
+        <article class="vip-pass-card">
+          <div class="pass-top">
+            <div class="pass-identity">
+              <span id="card-tier-badge" class="tier-pill">ضيف متليك</span>
+              <h1 id="card-member-name" class="member-name">—</h1>
+              <p class="member-meta">
+                <span dir="ltr" id="card-code">MTL-1001</span>
+                <span aria-hidden="true">•</span>
+                <span dir="ltr" id="card-phone">—</span>
+              </p>
+            </div>
+            <button type="button" id="btn-switch-card" class="btn-ghost-light">تبديل البطاقة</button>
+          </div>
+
+          <div class="pass-qr-stage">
+            <div class="qr-frame" id="qr-render-box" aria-label="رمز QR لبطاقة العضوية"></div>
+            <div class="qr-caption">
+              <strong>أبرز هذا الكود للكاشير قبل الدفع</strong>
+              <span>أو اذكر رقم عضويتك أو آخر 4 أرقام من جوالك</span>
+              <button type="button" id="btn-enlarge-qr" class="btn-outline-gold">
+                تكبير الكود للمسح السريع
+              </button>
+            </div>
+          </div>
+
+          <div class="pass-actions">
+            <a id="btn-wa-save" href="#" target="_blank" rel="noopener noreferrer" class="btn-gold">
+              حفظ البطاقة عبر واتساب
+            </a>
+            <button type="button" id="btn-copy-code" class="btn-secondary-dark">
+              نسخ رقم العضوية
+            </button>
+            <button type="button" id="btn-refresh-card" class="btn-secondary-dark">
+              تحديث الرصيد
+            </button>
+          </div>
+        </article>
+
+        <!-- Rewards Ledger -->
+        <section class="sheet-card">
+          <div class="section-head">
+            <h2>مكافآتك والضيافة المتاحة</h2>
+            <p class="section-sub">تُطبق داخل صالة حي الروضة والطلبات السفرية المباشرة (تُستثنى تطبيقات التوصيل).</p>
+          </div>
+          <div id="rewards-list" class="rewards-grid"></div>
+        </section>
+
+        <!-- Recent Visits -->
+        <section class="sheet-card">
+          <div class="section-head">
+            <h2>سجل زياراتك الأخيرة</h2>
+          </div>
+          <div id="visits-list" class="visits-list"></div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="vip-footer">
+      <a href="staff/">بوابة الكاشير والإدارة</a>
+      <span aria-hidden="true">•</span>
+      <a href="../">صفحة متليك الرئيسية</a>
+    </footer>
+  </div>
+
+  <!-- Native Enlarged QR Dialog -->
+  <dialog id="qr-modal" class="qr-dialog" closedby="any" aria-labelledby="qr-modal-title">
+    <form method="dialog" class="qr-dialog-inner">
+      <h1 id="qr-modal-title">امسح الكود عند الكاشير</h1>
+      <div id="qr-modal-box" class="qr-modal-canvas"></div>
+      <p id="qr-modal-code" class="qr-modal-code" dir="ltr">MTL-1001</p>
+      <button type="submit" value="close" class="btn-primary" autofocus>إغلاق</button>
+    </form>
+  </dialog>
+
+  <script src="vendor/qrcode.js"></script>
+  <script src="../motion.js"></script>
+  <script src="vip.js"></script>
+</body>
+</html>
