@@ -1047,7 +1047,10 @@
         setActiveCategory(sections[0].dataset.catId, { centerPill: false });
         return;
       }
-      const offset = (stickyNavBar ? stickyNavBar.getBoundingClientRect().height : 60) + 48;
+      const stickyBottom = stickyNavBar
+        ? Math.max(stickyNavBar.getBoundingClientRect().bottom, stickyNavBar.getBoundingClientRect().height)
+        : 60;
+      const offset = stickyBottom + 120;
       let current = sections[0];
       for (const sec of sections) {
         if (sec.getBoundingClientRect().top <= offset) {
