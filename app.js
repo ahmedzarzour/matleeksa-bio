@@ -28,6 +28,9 @@
   setHref("link-whatsapp-direct", cfg.links.whatsappUrl);
   setHref("dialog-wa-link", cfg.links.whatsappUrl);
   setHref("social-instagram", cfg.links.instagramUrl);
+  setHref("social-facebook", cfg.links.facebookUrl);
+  setHref("social-tiktok", cfg.links.tiktokUrl);
+  setHref("social-snapchat", cfg.links.snapchatUrl);
   setHref("social-phone", `tel:+${cfg.brand.phoneIntl}`);
 
   const hsItem = document.getElementById("item-hungerstation");

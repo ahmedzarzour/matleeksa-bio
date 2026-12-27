@@ -628,6 +628,39 @@ body {
   color: #f4efe4;
 }
 
+/* Social Media Icons Strip */
+.social-icons-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 4px 0 2px;
+}
+
+.social-icon-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--forest);
+  background: rgba(20, 59, 50, 0.05);
+  border: 1px solid rgba(20, 59, 50, 0.12);
+  text-decoration: none;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, border-color 180ms ease;
+}
+
+.social-icon-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(20, 59, 50, 0.1);
+  border-color: rgba(20, 59, 50, 0.25);
+}
+
+.social-icon-btn:active {
+  transform: scale(0.95);
+}
+
 /* Quiet Footer */
 .sheet-footer {
   display: flex;

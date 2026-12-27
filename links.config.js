@@ -24,6 +24,9 @@ window.MATLEEK_CONFIG = {
     vipClubUrl: "",
     vipClubEnabled: true,
     instagramUrl: "https://www.instagram.com/matleeksa/",
+    facebookUrl: "https://www.facebook.com/profile.php?id=61598001774311",
+    tiktokUrl: "https://www.tiktok.com/@matleeksa",
+    snapchatUrl: "https://www.snapchat.com/@matleek-sa",
     email: "Matleeksa@gmail.com",
   },
 };
