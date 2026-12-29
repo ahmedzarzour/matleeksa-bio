@@ -10,6 +10,8 @@ fs.mkdirSync(outDir, { recursive: true });
 
 const publicEntries = [
   'index.html',
+  'robots.txt',
+  'sitemap.xml',
   'styles.css',
   'app.js',
   'earth.js',

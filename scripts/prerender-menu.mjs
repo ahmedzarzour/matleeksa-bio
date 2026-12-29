@@ -32,7 +32,10 @@ const renderDish = (item) => {
   globalDishIdx++;
   const imgSrc = item.image || "../assets/matleek-logo.png";
   const imgAlt = item.image ? item.name : `شعار متليك — ${item.name}`;
-  const calText = item.calories ? `${item.calories} سعرة` : "";
+  const calText =
+    item.calories !== undefined && item.calories !== null && item.calories !== ""
+      ? `${item.calories} سعرة`
+      : "";
   const ariaLabel = calText
     ? `${item.name} — ${item.price} ريال سعودي، ${calText}، عرض الصورة والتفاصيل`
     : `${item.name} — ${item.price} ريال سعودي، عرض الصورة والتفاصيل`;

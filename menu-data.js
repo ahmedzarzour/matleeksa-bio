@@ -184,7 +184,8 @@ window.MATLEEK_MENU = [
         "name": "محمرة",
         "nameEn": "Muhammara",
         "price": 21,
-        "image": "https://d3ectyws4rj41r.cloudfront.net/prod_matleekrestaurant/153/b6205b1f-de66-4df9-8dc5-533b3698fb4a.jpg"
+        "image": "https://d3ectyws4rj41r.cloudfront.net/prod_matleekrestaurant/153/b6205b1f-de66-4df9-8dc5-533b3698fb4a.jpg",
+        "calories": 425
       },
       {
         "id": "cold-basil-hummus",
@@ -394,7 +395,8 @@ window.MATLEEK_MENU = [
         "name": "حميس متليك بالفرن",
         "nameEn": "Matleek Oven Hamis",
         "price": 39,
-        "image": "https://d3ectyws4rj41r.cloudfront.net/prod_matleekrestaurant/236/WhatsApp-Image-2026-10-22-at-1.20.50-AM-(1).jpg"
+        "image": "https://d3ectyws4rj41r.cloudfront.net/prod_matleekrestaurant/236/WhatsApp-Image-2026-10-22-at-1.20.50-AM-(1).jpg",
+        "calories": 510
       },
       {
         "id": "bake-tajine-kofta-tahina",
@@ -409,7 +411,8 @@ window.MATLEEK_MENU = [
         "name": "طاجن كفته بالطماطم",
         "nameEn": "Kofta Tajine with Tomato",
         "price": 39,
-        "image": "https://d3ectyws4rj41r.cloudfront.net/prod_matleekrestaurant/194/9c30f5a1-1b34-4e3d-bbdd-8ad842fd41a2.jpg"
+        "image": "https://d3ectyws4rj41r.cloudfront.net/prod_matleekrestaurant/194/9c30f5a1-1b34-4e3d-bbdd-8ad842fd41a2.jpg",
+        "calories": 622
       }
     ]
   },
@@ -788,7 +791,8 @@ window.MATLEEK_MENU = [
         "name": "كنافة بالقشطة",
         "nameEn": "Kunafa with Cream",
         "price": 28,
-        "image": "https://d3ectyws4rj41r.cloudfront.net/prod_matleekrestaurant/233/WhatsApp-Image-2026-10-06-at-10.46.26-PM-(1).jpg"
+        "image": "https://d3ectyws4rj41r.cloudfront.net/prod_matleekrestaurant/233/WhatsApp-Image-2026-10-06-at-10.46.26-PM-(1).jpg",
+        "calories": 511
       },
       {
         "id": "dessert-kunafa-cheese",
@@ -863,28 +867,32 @@ window.MATLEEK_MENU = [
         "name": "قهوة تركية",
         "nameEn": "Turkish Coffee",
         "price": 13,
-        "image": "https://d3ectyws4rj41r.cloudfront.net/prod_matleekrestaurant/205/52e37167-3025-4d85-bc80-116fbf887581.jpg"
+        "image": "https://d3ectyws4rj41r.cloudfront.net/prod_matleekrestaurant/205/52e37167-3025-4d85-bc80-116fbf887581.jpg",
+        "calories": 2
       },
       {
         "id": "drink-red-tea",
         "name": "شاي أحمر",
         "nameEn": "Black Tea",
         "price": 14,
-        "image": "https://d3ectyws4rj41r.cloudfront.net/prod_matleekrestaurant/196/download.jpg"
+        "image": "https://d3ectyws4rj41r.cloudfront.net/prod_matleekrestaurant/196/download.jpg",
+        "calories": 5
       },
       {
         "id": "drink-green-tea",
         "name": "شاي أخضر",
         "nameEn": "Green Tea",
         "price": 14,
-        "image": "https://d3ectyws4rj41r.cloudfront.net/prod_matleekrestaurant/208/7883eb2c-82e3-48c3-99b8-6d3206560393.jpg"
+        "image": "https://d3ectyws4rj41r.cloudfront.net/prod_matleekrestaurant/208/7883eb2c-82e3-48c3-99b8-6d3206560393.jpg",
+        "calories": 2
       },
       {
         "id": "drink-saudi-coffee",
         "name": "قهوة سعودية",
         "nameEn": "Saudi Arabic Coffee",
         "price": 17,
-        "image": "https://d3ectyws4rj41r.cloudfront.net/prod_matleekrestaurant/207/a7857182-58ef-42fb-ab23-ec598d6a6fc2.jpg"
+        "image": "https://d3ectyws4rj41r.cloudfront.net/prod_matleekrestaurant/207/a7857182-58ef-42fb-ab23-ec598d6a6fc2.jpg",
+        "calories": 270
       }
     ]
   },
@@ -1004,7 +1012,8 @@ window.MATLEEK_MENU = [
         "name": "ماء نوفا زجاج 250 مل",
         "nameEn": "Nova Water Glass (250ml)",
         "price": 4,
-        "image": "https://d3ectyws4rj41r.cloudfront.net/prod_matleekrestaurant/211/PHOTO-2026-01-25-21-50-05-(3).jpg"
+        "image": "https://d3ectyws4rj41r.cloudfront.net/prod_matleekrestaurant/211/PHOTO-2026-01-25-21-50-05-(3).jpg",
+        "calories": 0
       },
       {
         "id": "soft-pepsi",
@@ -1027,7 +1036,8 @@ window.MATLEEK_MENU = [
         "name": "ميرندا برتقال",
         "nameEn": "Mirinda Orange",
         "price": 5,
-        "image": "https://d3ectyws4rj41r.cloudfront.net/prod_matleekrestaurant/198/download.jpg"
+        "image": "https://d3ectyws4rj41r.cloudfront.net/prod_matleekrestaurant/198/download.jpg",
+        "calories": 158
       },
       {
         "id": "soft-7up",
@@ -1049,14 +1059,16 @@ window.MATLEEK_MENU = [
         "name": "ماء نوفا غازي زجاج 250 مل",
         "nameEn": "Nova Sparkling Glass (250ml)",
         "price": 7,
-        "image": "https://d3ectyws4rj41r.cloudfront.net/prod_matleekrestaurant/210/PHOTO-2026-01-25-21-50-05-(2).jpg"
+        "image": "https://d3ectyws4rj41r.cloudfront.net/prod_matleekrestaurant/210/PHOTO-2026-01-25-21-50-05-(2).jpg",
+        "calories": 0
       },
       {
         "id": "water-nova-750",
         "name": "ماء نوفا 750 مل",
         "nameEn": "Nova Water (750ml)",
         "price": 11,
-        "image": "https://d3ectyws4rj41r.cloudfront.net/prod_matleekrestaurant/203/download.jpg"
+        "image": "https://d3ectyws4rj41r.cloudfront.net/prod_matleekrestaurant/203/download.jpg",
+        "calories": 0
       }
     ]
   }
