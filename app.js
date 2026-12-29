@@ -40,6 +40,13 @@
     setHref("link-hungerstation", cfg.links.hungerstationUrl);
   }
 
+  const keetaItem = document.getElementById("item-keeta");
+  if (!cfg.links.keetaUrl && keetaItem) {
+    keetaItem.classList.add("is-hidden");
+  } else {
+    setHref("link-keeta", cfg.links.keetaUrl);
+  }
+
   const emailEl = document.getElementById("social-email");
   const emailSep = document.querySelector(".email-sep");
   if (cfg.links.email && emailEl) {
